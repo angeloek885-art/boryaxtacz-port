@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.combat;
+package ru.angel885.boryaxtacz.combat;
 
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.entity.IGunOperator;
@@ -8,9 +8,6 @@ import com.tacz.guns.api.item.IAmmoBox;
 import com.tacz.guns.api.item.IGun;
 import com.tacz.guns.resource.index.CommonGunIndex;
 import net.donila.friend.entity.BoryaEntity;
-import net.donila.friend.util.BagInventoryOps;
-import net.donila.friend.util.BoryaOwnerTags;
-import net.donila.friend.util.BubbleDialogue;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -23,6 +20,9 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import ru.angel885.boryaxtacz.bridge.BagInventoryOps;
+import ru.angel885.boryaxtacz.bridge.BoryaOwnerTags;
+import ru.angel885.boryaxtacz.bridge.BubbleDialogue;
 
 import java.util.HashMap;
 import java.util.List;
@@ -175,6 +175,32 @@ public final class CombatController {
 		}
 	}
 
+	private static void protectGunFromOverwrite(BoryaEntity borya, Inventory bag, ItemStack mainHand) {
+		UUID id = borya.getUuid();
+		ItemStack saved = SAVED_GUN.get(id);
+		if (saved == null || saved.isEmpty()) {
+			if (IGun.getIGunOrNull(mainHand) != null) {
+				SAVED_GUN.put(id, mainHand.copy());
+			}
+			return;
+		}
+		if (IGun.getIGunOrNull(mainHand) != null) {
+			SAVED_GUN.put(id, mainHand.copy());
+			return;
+		}
+		if (findGunSlotInBag(bag) != -1) {
+			SAVED_GUN.remove(id);
+			return;
+		}
+		if (!mainHand.isEmpty()) {
+			ItemStack left = BagInventoryOps.insert(bag, mainHand.copy());
+			if (!left.isEmpty()) {
+				return;
+			}
+		}
+		borya.setStackInHand(Hand.MAIN_HAND, saved.copy());
+	}
+
 	private static boolean hasCompatibleAmmoInBag(Inventory bag, ItemStack weapon) {
 		for (int i = 0; i < bag.size(); i++) {
 			ItemStack stack = bag.getStack(i);
@@ -237,26 +263,10 @@ public final class CombatController {
 	private static void holsterGunToBag(BoryaEntity borya, Inventory bag) {
 		ItemStack hand = borya.getMainHandStack();
 		if (IGun.getIGunOrNull(hand) != null) {
-			ItemStack leftOver = BagInventoryOps.insert(bag, hand.copy());
-			if (leftOver.isEmpty()) {
+			ItemStack left = BagInventoryOps.insert(bag, hand.copy());
+			if (left.isEmpty()) {
 				SAVED_GUN.remove(borya.getUuid());
 				borya.setStackInHand(Hand.MAIN_HAND, ItemStack.EMPTY);
-			}
-		}
-	}
-
-	private static void protectGunFromOverwrite(BoryaEntity borya, Inventory bag, ItemStack currentHand) {
-		UUID id = borya.getUuid();
-		if (IGun.getIGunOrNull(currentHand) != null) {
-			SAVED_GUN.put(id, currentHand.copy());
-		} else {
-			ItemStack saved = SAVED_GUN.get(id);
-			if (saved != null && !saved.isEmpty()) {
-				if (findGunSlotInBag(bag) == -1) {
-					BagInventoryOps.insert(bag, saved.copy());
-				}
-
-				SAVED_GUN.remove(id);
 			}
 		}
 	}
@@ -284,13 +294,13 @@ public final class CombatController {
 
 	private static void equipSwordFromBag(BoryaEntity borya, Inventory bag, int swordSlot) {
 		ItemStack hand = borya.getMainHandStack();
-		if (!(hand.getItem() instanceof SwordItem)) {
-			if (swordSlot != -1) {
-				ItemStack swordStack = bag.getStack(swordSlot).copy();
-				bag.setStack(swordSlot, ItemStack.EMPTY);
-				if (!hand.isEmpty()) {
-					ItemStack left = BagInventoryOps.insert(bag, hand.copy());
-					if (!left.isEmpty()) {bag.setStack(swordSlot, swordStack);
+		if (!(hand.getItem() instanceof SwordItem)) {if (swordSlot != -1) {
+ItemStack swordStack = bag.getStack(swordSlot).copy();
+bag.setStack(swordSlot, ItemStack.EMPTY);
+if (!hand.isEmpty()) {
+ItemStack left = BagInventoryOps.insert(bag, hand.copy());
+if (!left.isEmpty()) {
+bag.setStack(swordSlot, swordStack);
 return;
 }
 }
@@ -394,4 +404,3 @@ return baseDamage;
 return 7.0F;
 }
 }
-
