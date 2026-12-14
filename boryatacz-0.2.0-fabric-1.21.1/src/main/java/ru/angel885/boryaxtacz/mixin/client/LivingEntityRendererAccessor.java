@@ -11,3 +11,4 @@ public interface LivingEntityRendererAccessor {
     @Invoker("addFeature")
     boolean boryatacz$invokeAddFeature(FeatureRenderer<?, ?> feature);
 }
+
