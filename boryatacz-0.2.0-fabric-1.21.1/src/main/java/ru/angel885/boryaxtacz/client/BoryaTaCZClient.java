@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.client;
+package ru.angel885.boryaxtacz.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
-import ru.kas1mov.boryatacz.BoryaTaCZ;
+import ru.angel885.boryaxtacz.BoryaTaCZ;
 
 public final class BoryaTaCZClient implements ClientModInitializer {
 	@Override
@@ -35,4 +35,3 @@ public final class BoryaTaCZClient implements ClientModInitializer {
 		});
 	}
 }
-
