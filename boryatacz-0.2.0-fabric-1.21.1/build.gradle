@@ -16,7 +16,7 @@ repositories {
 		forRepository {
 			maven {
 				name = "Modrinth"
-				url = "https://modrinth.com"
+				url = "https://api.modrinth.com/maven"
 			}
 		}
 		filter {
@@ -51,6 +51,7 @@ dependencies {
 
 	modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
 	modCompileOnly "maven.modrinth:tacz-refabricated:1.20.1-0.1.0-forge1.1.6-hotfix"
+	modCompileOnly "maven.modrinth:forge-config-api-port:v8.0.0-1.20.1-Fabric"
 }
 
 processResources {
