@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "boryaxtacz",
+  "version": "0.2.0",
+  "name": "Borya × TaCZ",
+  "description": "Позволяет вооружать напарника Борю огнестрельным оружием и боеприпасами из мода Timeless and Classics Zero (TaCZ).",
+  "authors": [
+    "angel885"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.angel885.boryaxtacz.BoryaTaCZ"
+    ],
+    "client": [
+      "ru.angel885.boryaxtacz.client.BoryaTaCZClient"
+    ]
+  },
+  "mixins": [
+    "borya--tacz.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "mcfriend": ">=1.0.0",
+    "tacz": "*"
+  }
+}
+
+
