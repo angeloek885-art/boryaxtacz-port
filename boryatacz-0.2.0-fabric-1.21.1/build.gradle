@@ -26,20 +26,10 @@ repositories {
 }
 
 loom {
-	splitEnvironmentSourceSets()
-
 	mods {
 		"borya-tacz" {
 			sourceSet sourceSets.main
-			sourceSet sourceSets.client
 		}
-	}
-}
-
-fabricApi {
-	configureDataGeneration {
-		client = true
-		modId = "borya-tacz"
 	}
 }
 
@@ -51,7 +41,6 @@ dependencies {
 
 	modCompileOnly fileTree(dir: 'libs', include: ['*.jar'])
 	modCompileOnly "maven.modrinth:tacz-refabricated:1.20.1-0.1.0-forge1.1.6-hotfix"
-	modCompileOnly "maven.modrinth:forge-config-api-port:v8.0.0-1.20.1-Fabric"
 }
 
 processResources {
