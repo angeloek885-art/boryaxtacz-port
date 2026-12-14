@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.mixin.client;
+package ru.angel885.boryaxtacz.mixin.client;
 
 import net.minecraft.client.render.entity.LivingEntityRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
@@ -11,5 +11,3 @@ public interface LivingEntityRendererAccessor {
     @Invoker("addFeature")
     boolean boryatacz$invokeAddFeature(FeatureRenderer<?, ?> feature);
 }
-
-
