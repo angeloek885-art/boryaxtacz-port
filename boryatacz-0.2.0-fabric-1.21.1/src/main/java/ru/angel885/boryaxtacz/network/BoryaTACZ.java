@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz;
+package ru.angel885.boryaxtacz;
 
 import com.tacz.guns.api.item.IAmmo;
 import com.tacz.guns.api.item.IAmmoBox;
@@ -17,7 +17,7 @@ import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.kas1mov.boryatacz.bridge.WeaponHandoffHelper;
+import ru.angel885.boryaxtacz.bridge.WeaponHandoffHelper;
 
 import java.util.Comparator;
 import java.util.List;
@@ -26,12 +26,10 @@ public class BoryaTaCZ implements ModInitializer {
     public static final String MOD_ID = "boryatacz";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    // Идентификатор пакета для 1.20.1 (вместо ReturnGearPayload из 1.21.1)
     public static final Identifier RETURN_GEAR_PACKET_ID = new Identifier(MOD_ID, "return_gear");
 
     @Override
     public void onInitialize() {
-        // Регистрация приема пакета возврата экипировки (старый API Fabric 1.20.1)
         ServerPlayNetworking.registerGlobalReceiver(RETURN_GEAR_PACKET_ID, (server, player, handler, buf, responseSender) -> {
             server.execute(() -> {
                 List<BoryaEntity> nearby = player.getServerWorld().getEntitiesByClass(
@@ -46,7 +44,6 @@ public class BoryaTaCZ implements ModInitializer {
             });
         });
 
-        // Обработка взаимодействия (ПКМ) с Борей
         UseEntityCallback.EVENT.register(this::onEntityInteract);
 
         LOGGER.info("Borya × TaCZ v0.2.0 initialized");
@@ -59,7 +56,6 @@ public class BoryaTaCZ implements ModInitializer {
 
         ItemStack stack = player.getStackInHand(hand);
 
-        // Если игрок присел (Shift + ПКМ) с пустой рукой — вернуть всё оружие и патроны TaCZ
         if (stack.isEmpty()) {
             if (player.isSneaking() && !world.isClient) {
                 WeaponHandoffHelper.returnAllTaczGear(borya, player);
@@ -68,7 +64,6 @@ public class BoryaTaCZ implements ModInitializer {
             return ActionResult.PASS;
         }
 
-        // Проверяем, является ли предмет оружием, патронами или коробкой патронов из TaCZ
         boolean isTaczGear = IGun.getIGunOrNull(stack) != null
                 || IAmmo.getIAmmoOrNull(stack) != null
                 || stack.getItem() instanceof IAmmoBox;
@@ -81,18 +76,14 @@ public class BoryaTaCZ implements ModInitializer {
             return ActionResult.SUCCESS;
         }
 
-        // Копируем предмет и пытаемся передать Боре
-        ItemStack copy = stack.copy();
-        boolean offered = borya.tryAcceptItem(copy, player.getUuid(), true);
-
-        if (offered) {
-            if (!player.getAbilities().creativeMode) {
-                player.setStackInHand(hand, ItemStack.EMPTY);
-            }
-            return ActionResult.SUCCESS;
+        if (player.getAbilities().creativeMode) {
+            ItemStack copy = stack.copy();
+            WeaponHandoffHelper.tryAcceptItem(borya, copy, player.getUuid(), false);
+        } else {
+            WeaponHandoffHelper.tryAcceptItem(borya, stack, player.getUuid(), false);
+            player.setStackInHand(hand, stack.isEmpty() ? ItemStack.EMPTY : stack);
         }
 
-        return ActionResult.PASS;
+        return ActionResult.SUCCESS;
     }
 }
-
