@@ -14,16 +14,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 25 (для запуска Gradle)
-        uses: actions/setup-java@v4
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-
       - name: Set up Java 17 (для компиляции под 1.20.1)
         uses: actions/setup-java@v4
         with:
           java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Java 25 (основная JVM для запуска Gradle и Loom 1.19)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
           distribution: 'temurin'
 
       - name: Setup Gradle
