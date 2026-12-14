@@ -29,3 +29,4 @@ public class TaczZeroSpreadMixin {
         return this.shooter instanceof BoryaEntity ? 0.0f : inaccuracy;
     }
 }
+
