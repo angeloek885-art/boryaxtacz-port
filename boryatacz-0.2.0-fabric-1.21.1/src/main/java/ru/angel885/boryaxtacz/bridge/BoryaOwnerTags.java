@@ -1,9 +1,8 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import java.util.Set;
 import java.util.UUID;
-// Убедись, что здесь указан правильный пакет твоего класса BoryaEntity, например:
-// import com.example.mcfriend.entity.BoryaEntity;
+import net.donila.friend.entity.BoryaEntity;
 
 public final class BoryaOwnerTags {
 	private static final String PREFIX = "boryatacz:owner:";
@@ -37,4 +36,3 @@ public final class BoryaOwnerTags {
 		return null;
 	}
 }
-
