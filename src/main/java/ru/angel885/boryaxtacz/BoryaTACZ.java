@@ -19,7 +19,7 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.angel885.boryaxtacz.util.WeaponHandoffHelper;
+import ru.angel885.boryaxtacz.bridge.WeaponHandoffHelper;
 
 import java.util.Comparator;
 import java.util.List;
