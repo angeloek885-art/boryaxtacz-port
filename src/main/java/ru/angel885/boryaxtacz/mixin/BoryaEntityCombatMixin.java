@@ -1,12 +1,12 @@
-package ru.kas1mov.boryatacz.mixin;
+package ru.angel885.boryaxtacz.mixin;
 
 import net.donila.friend.entity.BoryaEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ru.kas1mov.boryatacz.bridge.WeaponHandoffHelper;
-import ru.kas1mov.boryatacz.combat.CombatController;
+import ru.angel885.boryaxtacz.bridge.WeaponHandoffHelper;
+import ru.angel885.boryaxtacz.combat.CombatController;
 
 @Mixin(BoryaEntity.class)
 public class BoryaEntityCombatMixin {

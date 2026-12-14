@@ -1,10 +1,10 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import net.donila.friend.entity.BoryaEntity;
 import net.donila.friend.talk.Bubble;
-import ru.kas1mov.boryatacz.BoryaTaCZ;
+import ru.angel885.boryaxtacz.BoryaTaCZ;
 
 public class BubbleDialogue {
     private static final Method SAY_METHOD = resolveSayMethod();

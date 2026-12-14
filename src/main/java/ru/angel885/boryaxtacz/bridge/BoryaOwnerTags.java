@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import java.util.Set;
 import java.util.UUID;

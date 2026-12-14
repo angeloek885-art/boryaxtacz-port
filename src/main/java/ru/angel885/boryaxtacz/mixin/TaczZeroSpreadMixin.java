@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.mixin;
+package ru.angel885.boryaxtacz.mixin;
 
 import com.tacz.guns.entity.shooter.LivingEntityShoot;
 import net.donila.friend.entity.BoryaEntity;

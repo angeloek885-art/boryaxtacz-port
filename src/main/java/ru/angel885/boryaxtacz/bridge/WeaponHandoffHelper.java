@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.api.item.IAmmo;
@@ -18,7 +18,7 @@ import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Hand;
-import ru.kas1mov.boryatacz.combat.CombatController;
+import ru.angel885.boryaxtacz.combat.CombatController;
 
 public class WeaponHandoffHelper {
     private static final double PICKUP_RANGE = 1.9;

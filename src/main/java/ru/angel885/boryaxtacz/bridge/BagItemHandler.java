@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import cn.sh1rocu.tacz.util.itemhandler.IItemHandler;
 import net.minecraft.inventory.Inventory;

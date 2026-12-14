@@ -1,11 +1,11 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import net.donila.friend.task.Fight;
-import ru.kas1mov.boryatacz.BoryaTaCZ;
+import ru.angel885.boryaxtacz.BoryaTaCZ;
 
 public class FightUpgradeDetector {
     private static final String OPEN_SKILLS = "net.donila.friend.skills.OpenSkills";

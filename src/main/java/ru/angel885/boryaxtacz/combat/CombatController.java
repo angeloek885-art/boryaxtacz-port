@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.combat;
+package ru.angel885.boryaxtacz.combat;
 
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.entity.IGunOperator;

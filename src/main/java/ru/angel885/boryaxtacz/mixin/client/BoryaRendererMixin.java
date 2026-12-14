@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.mixin.client;
+package ru.angel885.boryaxtacz.mixin.client;
 
 import net.donila.friend.client.BoryaRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
