@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
@@ -12,7 +12,6 @@ public class BagInventoryOps {
 
         ItemStack remaining = input.copy();
 
-        // Первый проход: дополняем существующие стаки с таким же предметом
         for (int slot = 0; slot < inventory.size(); slot++) {
             if (remaining.isEmpty()) {
                 break;
@@ -31,7 +30,6 @@ public class BagInventoryOps {
             }
         }
 
-        // Второй проход: кладем остаток в пустые слоты
         for (int slot = 0; slot < inventory.size(); slot++) {
             if (remaining.isEmpty()) {
                 break;
@@ -48,4 +46,3 @@ public class BagInventoryOps {
         return remaining.isEmpty() ? ItemStack.EMPTY : remaining;
     }
 }
-
