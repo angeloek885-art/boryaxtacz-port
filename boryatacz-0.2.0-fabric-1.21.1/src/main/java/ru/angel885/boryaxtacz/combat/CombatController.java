@@ -350,7 +350,7 @@ borya.getNavigation().startMovingTo(dest.x, borya.getY(), dest.z, 1.25);
 }
 }
 private static MobEntity findThreat(BoryaEntity borya, PlayerEntity owner, double range) {
-List list = borya.getWorld().getOtherEntities(borya, borya.getBoundingBox().expand(range));
+List<Entity> list = borya.getWorld().getOtherEntities(borya, borya.getBoundingBox().expand(range));
 MobEntity closest = null;
 double bestDist = Double.MAX_VALUE;
 for (Entity obj : list) {
@@ -381,7 +381,7 @@ BubbleDialogue.say(borya, "Фух, кажется, всё.");
 private static int resolveMaxAmmo(ItemStack weapon, IGun gun) {
 try {
 Identifier gunId = gun.getGunId(weapon);
-Optional indexOpt = TimelessAPI.getCommonGunIndex(gunId);
+Optional<CommonGunIndex> indexOpt = TimelessAPI.getCommonGunIndex(gunId);
 if (indexOpt.isPresent()) {
 return indexOpt.get().getGunData().getAmmoAmount();
 }
@@ -392,7 +392,7 @@ return 30;
 private static float resolveGunDamage(ItemStack weapon, IGun gun) {
 try {
 Identifier gunId = gun.getGunId(weapon);
-Optional indexOpt = TimelessAPI.getCommonGunIndex(gunId);
+Optional<CommonGunIndex> indexOpt = TimelessAPI.getCommonGunIndex(gunId);
 if (indexOpt.isPresent()) {
 float baseDamage = indexOpt.get().getGunData().getBulletData().getDamageAmount();
 if (baseDamage > 0.0F) {
