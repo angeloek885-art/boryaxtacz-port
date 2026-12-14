@@ -1,4 +1,4 @@
-package ru.kas1mov.boryatacz.bridge;
+package ru.angel885.boryaxtacz.bridge;
 
 import com.tacz.guns.api.TimelessAPI;
 import com.tacz.guns.api.item.IGun;
@@ -78,4 +78,3 @@ public class WeaponDialogue {
         return lines[ThreadLocalRandom.current().nextInt(lines.length)];
     }
 }
-
