@@ -28,15 +28,17 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-root-directory: 'boryaxtacz-0.2.0-fabric-1.21.1'
 
       - name: Build with Gradle
-        working-directory: 'boryaxtacz-0.2.0-fabric-1.21.1'
-        run: chmod +x gradlew && ./gradlew build
+        run: |
+          GRADLEW_PATH=$(find . -name "gradlew" -print -quit)
+          PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew build
 
       - name: Upload built mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: mod-jar
-          path: 'boryaxtacz-0.2.0-fabric-1.21.1/build/libs/*.jar'
+          path: '**/build/libs/*.jar'
